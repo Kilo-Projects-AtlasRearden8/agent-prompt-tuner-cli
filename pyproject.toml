@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "prompt-tuner"
+version = "0.1.0"
+description = "Local-first CLI that iterates and scores prompt variations for agents using an OpenAI-compatible endpoint (default Ollama)."
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.9"
+authors = [{name = "Asdale Dynamics, LLC"}]
+keywords = ["prompt", "tuning", "ollama", "llm", "agents", "cli"]
+
+[project.scripts]
+prompt-tuner = "prompt_tuner.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = "test_*.py"
